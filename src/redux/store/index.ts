@@ -1,9 +1,11 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
+import { categoryReducer } from '../slices/category.slice';
 import { globalReducer } from '../slices/global.slice';
 
 const rootReducer = combineReducers({
   global: globalReducer,
+  category: categoryReducer,
 });
 
 export const store = configureStore({

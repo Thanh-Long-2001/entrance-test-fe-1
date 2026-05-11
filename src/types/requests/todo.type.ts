@@ -12,7 +12,9 @@ export type ListTodosResponse = {
   total: number;
 };
 
-export type ListTodosQuery = ListQuery;
+export type ListTodosQuery = ListQuery & {
+  categoryIds?: number[];
+};
 
 export type TodoDetail = TodoItem & {};
 

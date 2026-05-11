@@ -2,6 +2,7 @@ import axios, { AxiosError, CreateAxiosDefaults } from 'axios';
 import { setupCache } from 'axios-cache-interceptor';
 import Cookies from 'js-cookie';
 import { decodeToken } from 'react-jwt';
+import qs from 'qs';
 import { apiNotify } from '../components/notify-provider/api-notify/apiNotify';
 
 declare module 'axios' {
@@ -52,6 +53,10 @@ export const api = createApiInstance({
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
+  paramsSerializer: (params) =>
+    qs.stringify(params, {
+      arrayFormat: 'repeat',
+    }),
 });
 
 export const removeAccessToken = () => {
