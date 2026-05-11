@@ -14,7 +14,7 @@ export const categoryRequest = {
     return data;
   },
 
-  list: async (params: ListCategoriesQuery) => {
+  list: async (params?: ListCategoriesQuery) => {
     const { data } = await api.get<ListCategoriesResponse>('/categories', { params });
     return data;
   },

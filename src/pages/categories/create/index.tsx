@@ -15,12 +15,14 @@ import { categoryRequest } from '../../../requests/category.request';
 import { CreateCategoryBody } from '../../../types/requests/category.type';
 import { enumValues } from '../../../utils/enum-values.util';
 import { useFormChangeWatcher } from '../../../utils/use-form-change-watcher.util';
+import { categoryActions } from '../../../redux/slices/category.slice';
+import { useAppDispatch } from '../../../redux/store';
 
 const CreateCategoryPage: FC = () => {
   const { t } = useTranslation();
   const modal = useAppModal();
   const navigate = useNavigate();
-
+  const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(false);
   const [form] = useForm<CreateCategoryBody>();
   const { isEdited, isValidated } = useFormChangeWatcher(form, {} as CreateCategoryBody);
@@ -30,6 +32,7 @@ const CreateCategoryPage: FC = () => {
       setLoading(true);
       await categoryRequest.create(values);
       notify.success(t('common.action_successfully', { action: t('common.register') }));
+      dispatch(categoryActions.setAllowUpdateCategoriesFilter(true));
       navigate('/categories');
     } catch {
     } finally {

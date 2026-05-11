@@ -18,6 +18,8 @@ import { notify } from '../../components/notify-provider/NotifyProvider';
 import { defaultPageSize } from '../../constants/pagination.constant';
 import { DateTimeFormat } from '../../enums/date-time-format.enum';
 import { Priority } from '../../enums/priority.enum';
+import { categoryActions } from '../../redux/slices/category.slice';
+import { useAppDispatch, useAppSelector } from '../../redux/store';
 import { categoryRequest } from '../../requests/category.request';
 import { CategoryItem, ListCategoriesQuery, ListCategoriesResponse } from '../../types/requests/category.type';
 import { datetime } from '../../utils/datetime.util';
@@ -37,11 +39,12 @@ const ListCategoriesPage: FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const modal = useAppModal();
+  const dispatch = useAppDispatch();
 
   const [query, setQuery] = useQuery(queryTypes);
   const [data, setData] = useState<ListCategoriesResponse>();
   const [loadingGet, setLoadingGet] = useState(false);
-
+  const [allowUpdateCategoriesFilter] = useState(useAppSelector((state) => state.category.allowUpdateCategoriesFilter));
   const [form] = useForm<ListCategoriesQuery>();
 
   const getData = useCallback(async () => {
@@ -56,6 +59,10 @@ const ListCategoriesPage: FC = () => {
       };
 
       const listData = await categoryRequest.list(params);
+      if (allowUpdateCategoriesFilter) {
+        dispatch(categoryActions.setCategories([listData.categories[0]]));
+        dispatch(categoryActions.setAllowUpdateCategoriesFilter(false));
+      }
       setData(listData);
     } catch {
     } finally {
